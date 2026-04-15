@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marathon Goal Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh;
+            
+            /* BACKGROUND SETTINGS */
+            background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('../images/kipchoge.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .app-box { 
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px; 
+            border-radius: 24px; 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
+            text-align: center; 
+            max-width: 450px; 
+            width: 90%; 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        h2 { color: #0f172a; margin-top: 0; font-weight: 800; }
+        
+        .input-group { margin: 20px 0; }
+
+        input { 
+            width: 80px; 
+            padding: 15px; 
+            margin: 5px; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 12px; 
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+        }
+
+        input:focus { border-color: #2563eb; }
+
+        button { 
+            background-color: #2563eb; 
+            color: white; 
+            border: none; 
+            padding: 18px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: 700;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover { 
+            background-color: #1d4ed8; 
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+        }
+
+        #result { 
+            margin-top: 25px; 
+            font-size: 18px; 
+            color: #1e293b; 
+            padding: 10px;
+        }
+
+        #fun-fact {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: #475569;
+            border-left: 5px solid #2563eb;
+            display: none;
+            text-align: left;
+        }
+
+        .back-link { 
+            margin-top: 30px; 
+            display: block; 
+            color: #64748b; 
+            text-decoration: none; 
+            font-size: 14px; 
+            font-weight: 600; 
+        }
+        
+        .back-link:hover { color: #2563eb; }
+    </style>
+</head>
+<body>
+
+<div class="app-box">
+    <h2>🏃 Marathon Simulator</h2>
+    <p>Enter your dream finish time:</p>
+    
+    <div class="input-group">
+        <input type="number" id="h" placeholder="Hrs" min="1" max="10">
+        <input type="number" id="m" placeholder="Mins" min="0" max="59">
+    </div>
+
+    <button onclick="simulate()">Calculate Pace & Generate Fact</button>
+
+    <div id="result"></div>
+    <div id="fun-fact"></div>
+    
+    <a href="../index.html" class="back-link">← Return to Training Hub</a>
+</div>
+
+<script>
+    const facts = [
+        "Running burns about 100 calories per mile on average.",
+        "The fastest marathon ever was Eliud Kipchoge's 1:59:40 in 2019!",
+        "Human hearts can pump up to 30 liters of blood per minute during a hard run.",
+        "Over 1 billion pairs of running shoes are sold worldwide each year.",
+        "The youngest person to run a marathon was 5-year-old Budhia Singh.",
+        "Running increases your 'good' cholesterol levels and improves lung function.",
+        "The first Olympic marathon was only 24.8 miles, not 26.2!"
+    ];
+
+    function simulate() {
+        const h = parseInt(document.getElementById('h').value) || 0;
+        const m = parseInt(document.getElementById('m').value) || 0;
+        
+        if (h === 0 && m === 0) {
+            document.getElementById('result').innerHTML = "Please enter a valid time!";
+            return;
+        }
+
+        // Calculate Pace
+        const totalMinutes = (h * 60) + m;
+        const paceDecimal = totalMinutes / 26.2;
+        const paceMins = Math.floor(paceDecimal);
+        const paceSecs = Math.round((paceDecimal - paceMins) * 60);
+        const formattedSecs = paceSecs < 10 ? '0' + paceSecs : paceSecs;
+
+        document.getElementById('result').innerHTML = `<strong>Required Pace:</strong> ${paceMins}:${formattedSecs} /mile`;
+
+        // Generate Random Fun Fact
+        const randomFact = facts[Math.floor(Math.random() * facts.length)];
+        const factBox = document.getElementById('fun-fact');
+        factBox.style.display = "block";
+        factBox.innerHTML = `<strong>Did you know?</strong><br>${randomFact}`;
+    }
+</script>
+
+</body>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marathon Training Buddy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0f172a;
+            --accent-blue: #2563eb;
+            --bg-light: #f8fafc;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 95%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 30px; }
+        h2 { font-size: 1.6rem; margin: 40px 0 20px; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 1px; }
+
+        .marathon-photo {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 4px solid rgba(255,255,255,0.1);
+        }
+
+        /* TABLEAU BOX */
+        .tableau-wrapper {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 30px 0;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: none;
+        }
+
+        .checklist-box {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+        }
+
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 15px; padding-left: 30px; position: relative; font-size: 1.1rem; }
+        li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-blue); font-weight: 900; }
+
+        .btn-simulator {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            transition: 0.3s;
+            margin-top: 30px;
+        }
+
+        .btn-simulator:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(37, 99, 235, 0.4); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="top">Marathon Training Buddy</h1>
+
+        <h2>Race Day Inspiration</h2>
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/MoxFkJlVZlA?si=UhhNnb0V6lZ9CWUt" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        <h2>Training Milestones</h2>
+        <img src="images/Marathon-runner.jpg.png" alt="Marathon Runner" class="marathon-photo">
+
+        <div class="checklist-box">
+            <h3>Strategic Preparation</h3>
+            <ul>
+                <li><strong>Consistent Training:</strong> High-intensity long runs every Saturday.</li>
+                <ol>
+                    <li>Weekly mileage progression</li>
+                    <li>Recovery strategies</li>
+                </ol>
+                <li><strong>Athletic Discipline:</strong> Utilizing leadership skills developed as a Varsity Football Captain.</li>
+                <ol>
+                    <li>Structured training plans</li>
+                    <li>Accountability partnerships</li>
+                </ol>
+                <li><strong>Logistics Management:</strong> Booking Provo accommodations and finalizing race registration[cite: 1, 5].</li>
+                <ol>
+                    <li>Travel arrangements</li>
+                </ol>
+            </ul>
+        </div>
+
+        <h2>Global Marathon Trends</h2>
+        <div class="tableau-wrapper">
+            <div class='tableauPlaceholder' id='viz1776286582487' style='position: relative; width: 100%; height: auto;'>
+                <noscript>
+                    <a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;bo&#47;bostonrunners&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a>
+                </noscript>
+                <object class='tableauViz' style='display:none;'>
+                    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> 
+                    <param name='embed_code_version' value='3' /> 
+                    <param name='site_root' value='' />
+                    <param name='name' value='bostonrunners&#47;Dashboard1' />
+                    <param name='tabs' value='no' />
+                    <param name='toolbar' value='yes' />
+                    <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;bo&#47;bostonrunners&#47;Dashboard1&#47;1.png' /> 
+                    <param name='animate_transition' value='yes' />
+                    <param name='display_static_image' value='yes' />
+                    <param name='display_spinner' value='yes' />
+                    <param name='display_overlay' value='yes' />
+                    <param name='display_count' value='yes' />
+                    <param name='language' value='en-US' />
+                </object>
+            </div>
+            <script type='text/javascript'>
+                var divElement = document.getElementById('viz1776286582487');
+                var vizElement = divElement.getElementsByTagName('object')[0];
+                // Responsive sizing for the container
+                if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.height='800px';} 
+                else { vizElement.style.width='100%';vizElement.style.height='600px';}
+                var scriptElement = document.createElement('script');
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);
+            </script>
+            </div>
+
+        <a href="html/AI.html" class="btn-simulator">Open Goal Simulator →</a>
+        <a href="html/Resume.html" class="btn-simulator">Go To Resume →</a>
+         <a href="#top" class="btn-simulator">Go To Top →</a>
+    </div>
+
+    <footer style="padding: 40px; color: #64748b; font-size: 0.9rem;">
+        &copy; 2026 Hyrum Dewsnup | BYU Marriott School of Business
+    </footer>
+
+</body>
+</html>
